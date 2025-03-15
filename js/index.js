@@ -13,7 +13,7 @@ const levelBtn = (level)=>{
         const div = document.createElement('div');
         div.innerHTML = `
         
-          <button class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i> ${element.lessonName}</button>
+          <button class="btn btn-outline btn-primary text-sm"><i class="fa-solid fa-book-open"></i> ${element.lessonName}</button>
         
         `
         btnContainer.appendChild(div);
