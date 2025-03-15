@@ -1,46 +1,117 @@
+const allLevels = () => {
+  fetch("https://openapi.programming-hero.com/api/levels/all")
+    .then((res) => res.json())
+    .then((data) => levelBtn(data.data));
+};
 
-
-const allLevels = () =>{
-    fetch('https://openapi.programming-hero.com/api/levels/all')
-    .then(res=>res.json())
-    .then(data=>levelBtn(data.data))
-    
-}
-
-const levelBtn = (level)=>{
-    const btnContainer = document.getElementById('btn-container');
-    level.forEach(element => {
-        const div = document.createElement('div');
-        div.innerHTML = `
+const levelBtn = (level) => {
+  const btnContainer = document.getElementById("btn-container");
+  level.forEach((element) => {
+    const div = document.createElement("div");
+    div.innerHTML = `
         
-          <button class="btn btn-outline btn-primary text-sm"><i class="fa-solid fa-book-open"></i> ${element.lessonName}</button>
+          <button onclick="levelByWord(${element.level_no})"  class="btn btn-outline btn-primary text-sm"><i class="fa-solid fa-book-open"></i> ${element.lessonName}</button>
         
-        `
-        btnContainer.appendChild(div);
-    });
-}
+        `;
+    btnContainer.appendChild(div);
+  });
+};
 
-allLevels ();
+const levelByWord = (id) => {
+  const url = `https://openapi.programming-hero.com/api/level/${id}`;
 
-// (7) [{…}, {…}, {…}, {…}, {…}, {…}, {…}]
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => displayLevelByWord(data.data));
+};
+
+const displayLevelByWord = (word) => {
+  const cardContainer = document.getElementById("card-container");
+  word.forEach((translate) => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+    <div class="bg-white rounded-md p-5 space-y-3">
+                <h1 class="font-bold text-4xl">${translate.word}</h1>
+                <h1>Meaning/Pronounciation</h1>
+                <h1 class="font-semibold text-4xl">"${translate.meaning} / ${translate.pronunciation}"</h1>
+                <span class="flex justify-between"><button class="btn btn-square bg-[#1A91FF10]">
+                    <i class="fa-solid fa-circle-info"></i>
+                  </button>
+                  <button class="btn btn-square bg-[#1A91FF10]">
+                    <i class="fa-solid fa-volume-high"></i>
+                  </button>
+                </span>
+
+            </div>
+    `
+    cardContainer.appendChild(div);
+  });
+};
+
+allLevels();
 // 0
-// : 
-// {id: 101, level_no: 1, lessonName: 'Basic Vocabulary'}
+// :
+// {id: 5, level: 1, word: 'Eager', meaning: 'আগ্রহী', pronunciation: 'ইগার'}
 // 1
-// : 
-// {id: 102, level_no: 2, lessonName: 'Everyday Words'}
+// :
+// {id: 19, level: 1, word: 'Sincere', meaning: 'সত্‍ / আন্তরিক', pronunciation: 'সিনসিয়ার'}
 // 2
-// : 
-// {id: 103, level_no: 3, lessonName: 'Intermediate Vocabulary'}
+// :
+// {id: 71, level: 1, word: 'Apple', meaning: 'আপেল', pronunciation: 'অ্যাপল'}
 // 3
-// : 
-// {id: 104, level_no: 4, lessonName: 'Advanced Vocabulary'}
+// :
+// {id: 72, level: 1, word: 'Big', meaning: 'বড়', pronunciation: 'বিগ'}
 // 4
-// : 
-// {id: 105, level_no: 5, lessonName: 'Complex Words'}
+// :
+// {id: 73, level: 1, word: 'Cat', meaning: 'বিড়াল', pronunciation: 'ক্যাট'}
 // 5
-// : 
-// {id: 106, level_no: 6, lessonName: 'Mastering Vocabulary'}
+// :
+// {id: 74, level: 1, word: 'Dog', meaning: 'কুকুর', pronunciation: 'ডগ'}
 // 6
-// : 
-// {id: 107, level_no: 7, lessonName: 'Mastering Vocabulary'}
+// :
+// {id: 75, level: 1, word: 'Eat', meaning: 'খাওয়া', pronunciation: 'ইট'}
+// 7
+// :
+// {id: 76, level: 1, word: 'Fast', meaning: 'দ্রুত', pronunciation: 'ফাস্ট'}
+// 8
+// :
+// {id: 77, level: 1, word: 'Go', meaning: 'যাওয়া', pronunciation: 'গো'}
+// 9
+// :
+// {id: 78, level: 1, word: 'Hot', meaning: 'গরম', pronunciation: 'হট'}
+// 10
+// :
+// {id: 79, level: 1, word: 'Jump', meaning: 'লাফানো', pronunciation: 'জাম্প'}
+// 11
+// :
+// {id: 80, level: 1, word: 'Run', meaning: 'দৌড়ানো', pronunciation: 'রান'}
+// 12
+// :
+// {id: 81, level: 1, word: 'Ball', meaning: 'বল', pronunciation: 'বল'}
+// 13
+// :
+// {id: 82, level: 1, word: 'Car', meaning: 'গাড়ি', pronunciation: 'কার'}
+// 14
+// :
+// {id: 83, level: 1, word: 'Door', meaning: 'দরজা', pronunciation: 'ডোর'}
+// 15
+// :
+// {id: 84, level: 1, word: 'Fish', meaning: 'মাছ', pronunciation: 'ফিশ'}
+// 16
+// :
+// {id: 85, level: 1, word: 'Hat', meaning: 'টুপি', pronunciation: 'হ্যাট'}
+// 17
+// :
+// {id: 86, level: 1, word: 'Milk', meaning: 'দুধ', pronunciation: 'মিল্ক'}
+// 18
+// :
+// {id: 87, level: 1, word: 'Sun', meaning: 'সূর্য', pronunciation: 'সান'}
+// 19
+// :
+// {id: 88, level: 1, word: 'Toy', meaning: 'খেলনা', pronunciation: 'টয়'}
+// 20
+// :
+// {id: 89, level: 1, word: 'Tree', meaning: 'গাছ', pronunciation: 'ট্রি'}
+// 21
+// :
+// {id: 90, level: 1, word: 'Water', meaning: 'পানি',
