@@ -27,8 +27,27 @@ const levelByWord = (id) => {
 
 const displayLevelByWord = (word) => {
   const cardContainer = document.getElementById("card-container");
+
+
+  if (word.length===0){
+    const div = document.createElement('div');
+   cardContainer.innerHTML = ` 
+   
+        <span class="col-span-full " >
+            <img class="w-20 h-20 mx-auto" src="assets/alert-error.png" alt="">
+            <p class="text-xs space-y-2 text-[#79716B]">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+            <h1 class="font-medium text-4xl">নেক্সট Lesson এ যান</h1>
+        </span>
+   `
+   cardContainer.appendChild(div);
+
+    return;
+  }
+
+  cardContainer.innerHTML = "";
   word.forEach((translate) => {
     const div = document.createElement("div");
+
     div.innerHTML = `
     <div class="bg-white rounded-md p-5 space-y-3">
                 <h1 class="font-bold text-4xl">${translate.word}</h1>
