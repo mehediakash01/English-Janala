@@ -17,6 +17,7 @@
     }
 </style>
 
+
 </head>
 <body>
     <header class="shadow-md">
@@ -61,7 +62,8 @@
             <h1 class="font-medium text-4xl">একটি Lesson Select করুন।</h1>
         </span>
 
-        
+         <!-- Open the modal using ID.showModal() method -->
+<!-- <button class="btn" onclick="infoBtn.showModal()">open modal</button> -->
 
          </div>
 
@@ -124,6 +126,18 @@
                 </span>
             </div>
         </section>
+        <dialog id="modal_Id" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box rounded-md" id="modal_content">
+              
+              <div class="modal-action">
+                <form method="dialog">
+                  <!-- if there is a button in form, it will close the modal -->
+                  <button class="btn">Close</button>
+                </form>
+              </div>
+            </div>
+          </dialog>
+          
     </footer>
     
     <script src="js/index.js"></script>

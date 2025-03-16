@@ -74,7 +74,7 @@ const displayLevelByWord = (word) => {
                 <h1 class="font-bold text-4xl">${translate.word}</h1>
                 <h1>Meaning/Pronounciation</h1>
                 <h1 class="font-semibold text-4xl">"${translate.meaning === null || undefined ? 'উত্তর নেই':translate.meaning} / ${translate.pronunciation}"</h1>
-                <span class="flex justify-between"><button id = "info" class="btn btn-square bg-[#1A91FF10]">
+                <span class="flex justify-between"><button  onclick="detailsWord(${translate.id})" id ="info-${translate.id}" class="btn btn-square bg-[#1A91FF10]">
                     <i class="fa-solid fa-circle-info"></i>
                   </button>
                   <button class="btn btn-square bg-[#1A91FF10]">
@@ -85,6 +85,7 @@ const displayLevelByWord = (word) => {
             </div>
     `
     cardContainer.appendChild(div);
+   
   });
 };
 
@@ -92,11 +93,52 @@ const displayLevelByWord = (word) => {
 // word details
 const detailsWord = (id)=>{
     
+    
+    const infoBtn = document.getElementById(`info-${id}`) ;
+  
+    
     const url = `https://openapi.programming-hero.com/api/word/${id}`
     fetch(url)
     .then(res =>res.json())
-    .then(data=> console.log(data));
+    .then(data=> displayDetailsWord(data.data));
 }
+
+
+const displayDetailsWord=(modal)=>{
+    const modalContent = document.getElementById('modal_content');
+    modalContent.innerHTML = '';
+
+const div = document.createElement('div');
+
+div.innerHTML = `
+<div class ="border-2 border-[#EDF7FF] p-3 space-y-3 hover:bg-[#EDF7FF] rounded-md " >
+    
+    <h1 class ="font-bold text-3xl">${modal.word} (<i class="fa-solid fa-microphone-lines"></i> : ${modal.pronunciation}) </h1>
+    <h2 class ="font-semibold text-2xl"> meaning <br>  ${modal.meaning == null || modal.meaning === '' || modal.meaning === ' ' ? "উত্তর নেই" : modal.meaning} </h2>
+    <h2 class ="font-semibold text-2xl> Example <br>  ${modal.sentence} </h2>
+     <h2 class="font-semibold text-2xl">
+        সমার্থক শব্দ গুলো <br>
+        <span class=" flex gap-2 ">
+       ${modal.synonyms.map(synonym => `<span class="synonym bg-[#D7E4EF] p-2 rounded-md">${synonym == null || synonym === " " || synonym === ""? "অর্থ নেই": synonym}</span>`).join(' ')}
+        </span>
+      </h2>
+</div>
+        <button id="closeBtn"  class="btn bg-[#3D26C7] text-white"> Complete Learning</button>
+
+`;
+div.classList.add('space-y-5');
+modalContent.appendChild(div);
+   document.getElementById('closeBtn').addEventListener('click',()=>{
+    document.getElementById('modal_Id').close()
+    
+   });
+   document.getElementById('modal_Id').showModal();
+   
+   
+}
+
+
+
 
 
 allLevels();
