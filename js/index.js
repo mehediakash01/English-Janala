@@ -4,6 +4,33 @@ const allLevels = () => {
     .then((data) => levelBtn(data.data));
 };
 
+document.getElementById('loginBtn').addEventListener('click',(e)=>{
+    e.preventDefault()
+    const name = document.getElementById('name').value.trim();
+    const pin = document.getElementById('password').value.trim();
+    const convertedPin = parseInt(pin);
+   if (name){
+   if (convertedPin===123456) {
+    Swal.fire({
+        position: "center",
+        icon: "success",
+        title: "Login Successful",
+        showConfirmButton: false,
+        timer: 1500
+      });
+
+   }
+   else{
+    alert('pin thik nai');
+   }
+   }
+   else{
+    alert('Enter your Name');
+   }
+
+})
+
+
 const levelBtn = (level) => {
   const btnContainer = document.getElementById("btn-container");
   level.forEach((element) => {
@@ -141,7 +168,11 @@ modalContent.appendChild(div);
 
 
 
+
 allLevels();
+// input section
+
+
 
 
 // // data": {

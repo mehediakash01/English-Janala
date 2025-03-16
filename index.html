@@ -1,145 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>English Janala</title>
-<!-- tailwind and daisy ui cdn -->
-<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- tailwind and daisy ui cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-<!-- font awesome cdn -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-<style>
-    .active{
-        background: #422AD5;
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- font awesome cdn -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .active {
+        background: #422ad5;
         color: white;
-    }
-</style>
-
-
-</head>
-<body>
-    <header class="shadow-md">
-        <nav class=" w-11/12 mx-auto flex justify-between p-4">
-
-            <span class="flex justify-center items-center"> English <img class="w-10 h-10" src="assets/logo.png" alt="">জানালা</span>
-            <div class="flex gap-2"> 
-                <button class="btn btn-outline btn-primary"><i class="fa-solid fa-circle-question"></i>FAQ</button>
-                <button class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i> Leam</button>
-                <button class="btn btn-outline btn-primary"><i class="fa-solid fa-arrow-right-from-bracket"></i> LogOut</button>
-
-                 </div>
-        </nav>
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shadow-md hidden" id="navbar">
+      <nav class="w-11/12 mx-auto flex justify-between p-4">
+        <span class="flex justify-center items-center">
+          English
+          <img class="w-10 h-10" src="assets/logo.png" alt="" />জানালা</span
+        >
+        <div class="flex gap-2">
+          <button class="btn btn-outline btn-primary">
+            <i class="fa-solid fa-circle-question"></i>FAQ
+          </button>
+          <button class="btn btn-outline btn-primary">
+            <i class="fa-solid fa-book-open"></i> Leam
+          </button>
+          <button class="btn btn-outline btn-primary">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> LogOut
+          </button>
+        </div>
+      </nav>
     </header>
     <!-- hero section -->
-    <section class="w-11/12 mx-auto flex justify-between items-center"> 
-        <div class="space-y-4 ">
-            <h1 class="text-4xl font-bold"><span class="text-[#00BCFF]">English</span> is Easy!!</h1>
-            <p class="font-medium">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br>
-                আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
-            <input type="text" class="p-1" placeholder="Enter Your Name" id="name"> <br>
-            <input type="password" class="p-1" id="password"> <br>
-            <button class="btn bg-[#3D26C7] text-white"> Get Started</button>
-
-        </div>
-        <img  src="assets/hero-student.png" alt="">
+    <section class="w-11/12 mx-auto flex justify-between items-center" id="hero">
+      <div class="space-y-4">
+        <h1 class="text-4xl font-bold">
+          <span class="text-[#00BCFF]">English</span> is Easy!!
+        </h1>
+        <p class="font-medium">
+          আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+          <br />
+          আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে
+          অন্য একটি Level এ
+        </p>
+        <input
+          type="text"
+          class="p-1"
+          placeholder="Enter Your Name"
+          id="name"
+        />
+        <br />
+        <input type="password" class="p-1" id="password" /> <br />
+        <button
+        id="loginBtn"
+          class="btn bg-[#3D26C7] text-white"
+        >
+          Get Started
+        </button>
+      </div>
+      <img src="assets/hero-student.png" alt="" />
     </section>
 
     <!-- Vocabularies section -->
 
-    <main class="w-11/12 mx-auto" >
-        <section class="mt-40" >
-            <h1 class="font-bold text-4xl text-center"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
-        <div id="btn-container" class="flex gap-3 py-12"> 
-        
-        </div>
-        <div class="bg-[#F8F8F8] text-center  rounded-md grid grid-cols-3 gap-3 p-5" id="card-container">
-          
-
-        <span class="col-span-full">
-            <p class="text-xs space-y-2 text-[#79716B]">আপনি এখনো কোন Lesson Select করেননি</p>
+    <main class="w-11/12 mx-auto">
+      <section class="mt-40 hidden" id="vocabulary">
+        <h1 class="font-bold text-4xl text-center">
+          <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+        </h1>
+        <div id="btn-container" class="flex gap-3 py-12"></div>
+        <div
+          class="bg-[#F8F8F8] text-center rounded-md grid grid-cols-3 gap-3 p-5"
+          id="card-container"
+        >
+          <span class="col-span-full">
+            <p class="text-xs space-y-2 text-[#79716B]">
+              আপনি এখনো কোন Lesson Select করেননি
+            </p>
             <h1 class="font-medium text-4xl">একটি Lesson Select করুন।</h1>
-        </span>
+          </span>
 
-         <!-- Open the modal using ID.showModal() method -->
-<!-- <button class="btn" onclick="infoBtn.showModal()">open modal</button> -->
-
-         </div>
-
-
-
-        </section>
-        <!-- feq section -->
-        <section class="my-40  ">
-        
-            <h1 class="font-bold text-4xl text-center mb-22"><span class="text-[#00BCFF]">Frequently</span>  Asked Questions</h1>
-            <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 border ">
-                <div class="collapse-title font-semibold">How can I start learning English on this website?</div>
-                <div class="collapse-content text-sm">
-                 
-                </div>
-              </div>
-            <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 border">
-                <div class="collapse-title font-semibold">   Is this website free to use?</div>
-                <div class="collapse-content text-sm">
-                  Click the "Sign Up" button in the top right corner and follow the registration process.
-                </div>
-              </div>
-            <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 border">
-                <div class="collapse-title font-semibold">Do I need to create an account?</div>
-                <div class="collapse-content text-sm">
-                  Click the "Sign Up" button in the top right corner and follow the registration process.
-                </div>
-              </div>
-            <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 border">
-                <div class="collapse-title font-semibold">How can I build my English vocabulary</div>
-                <div class="collapse-content text-sm">
-                  Click the "Sign Up" button in the top right corner and follow the registration process.
-                </div>
-              </div>
-            <div tabindex="0" class="collapse collapse-plus bg-base-100 border-base-300 border">
-                <div class="collapse-title font-semibold"> Do you offer certificates for completed courses?</div>
-                <div class="collapse-content text-sm">
-                  Click the "Sign Up" button in the top right corner and follow the registration process.
-                </div>
-              </div>
-            
-        </section>
+          <!-- Open the modal using ID.showModal() method -->
+          <!-- <button class="btn" onclick="infoBtn.showModal()">open modal</button> -->
+        </div>
+      </section>
+      <!-- feq section -->
+      <section class="my-40 hidden" id="feq">
+        <h1 class="font-bold text-4xl text-center mb-22">
+          <span class="text-[#00BCFF]">Frequently</span> Asked Questions
+        </h1>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            How can I start learning English on this website?
+          </div>
+          <div class="collapse-content text-sm"></div>
+        </div>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            Is this website free to use?
+          </div>
+          <div class="collapse-content text-sm">
+            Click the "Sign Up" button in the top right corner and follow the
+            registration process.
+          </div>
+        </div>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            Do I need to create an account?
+          </div>
+          <div class="collapse-content text-sm">
+            Click the "Sign Up" button in the top right corner and follow the
+            registration process.
+          </div>
+        </div>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            How can I build my English vocabulary
+          </div>
+          <div class="collapse-content text-sm">
+            Click the "Sign Up" button in the top right corner and follow the
+            registration process.
+          </div>
+        </div>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            Do you offer certificates for completed courses?
+          </div>
+          <div class="collapse-content text-sm">
+            Click the "Sign Up" button in the top right corner and follow the
+            registration process.
+          </div>
+        </div>
+      </section>
     </main>
 
-
-    <footer class="border-t-2 border-[#FFEBEB]">
-        <section  class="w-11/12 mx-auto flex justify-between py-20  ">
-            <div class="space-y-4">
-                <span class="flex  items-center"> English <img class="w-10 h-10" src="assets/logo.png" alt="">জানালা</span>
-                <h1 class="font-semibold text-2xl">ইংরেজি শিখুন সহজে</h1>
-<p class="text-xs">Providing ED-Tech Applications since 2025</p>
-            </div>
-            <div class="space-y-3">
-                <h3>Follow Us</h3>
-                <span class="flex gap-1"><img src="assets/fb-thumb.png" alt="">
-                    <img src="assets/youtube-thumb.png" alt="">
-                    <img src="assets/instagram-thumb.png" alt="">
-                    <img src="assets/github-thumb.png" alt="">
-                
-                </span>
-            </div>
-        </section>
-        <dialog id="modal_Id" class="modal modal-bottom sm:modal-middle">
-            <div class="modal-box rounded-md" id="modal_content">
-              
-              <div class="modal-action">
-                <form method="dialog">
-                  <!-- if there is a button in form, it will close the modal -->
-                  <button class="btn">Close</button>
-                </form>
-              </div>
-            </div>
-          </dialog>
-          
+    <footer class="border-t-2 border-[#FFEBEB] mt-40">
+      <section class="w-11/12 mx-auto flex justify-between py-20">
+        <div class="space-y-4">
+          <span class="flex items-center">
+            English
+            <img class="w-10 h-10" src="assets/logo.png" alt="" />জানালা</span
+          >
+          <h1 class="font-semibold text-2xl">ইংরেজি শিখুন সহজে</h1>
+          <p class="text-xs">Providing ED-Tech Applications since 2025</p>
+        </div>
+        <div class="space-y-3">
+          <h3>Follow Us</h3>
+          <span class="flex gap-1"
+            ><img src="assets/fb-thumb.png" alt="" />
+            <img src="assets/youtube-thumb.png" alt="" />
+            <img src="assets/instagram-thumb.png" alt="" />
+            <img src="assets/github-thumb.png" alt="" />
+          </span>
+        </div>
+      </section>
+      <dialog id="modal_Id" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box rounded-md" id="modal_content">
+          <div class="modal-action">
+            <form method="dialog">
+              <!-- if there is a button in form, it will close the modal -->
+              <button class="btn">Close</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
     </footer>
-    
+
     <script src="js/index.js"></script>
-</body>
+    <script src="js/toggle.js"></script>
+  </body>
 </html>
