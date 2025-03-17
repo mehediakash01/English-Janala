@@ -12,25 +12,23 @@ const allLevels = () => {
     .then((res) => res.json())
     .then((data) => levelBtn(data.data));
 };
+
+const loginBtn = ()=>{
+
+
+    
+}
+
 document.getElementById('loginBtn').addEventListener('click', (e) => {
     e.preventDefault();  
 
     const name = document.getElementById('name').value.trim();
     const pin = document.getElementById('password').value.trim();
-    const convertedPin = parseInt(pin, 10);  
+    const convertedPin = parseInt(pin);  
 
-    if (!name) {
-        alert('Enter your Name');
-        return;
-    }
-
-    if (isNaN(convertedPin)) {
-        alert('Please enter a valid pin');
-        return;  
-    }
-
-    if (convertedPin === 123456) {
-       
+    if(name){
+        if(convertedPin===123456){
+            
         Swal.fire({
             position: "center",
             icon: "success",
@@ -38,10 +36,34 @@ document.getElementById('loginBtn').addEventListener('click', (e) => {
             showConfirmButton: false,
             timer: 1500
         })
-    } else {
-        alert('Incorrect pin');
+
+            document.getElementById('hero').classList.add('hidden')
+            document.getElementById('navbar').classList.remove('hidden')
+            document.getElementById('vocabulary').classList.remove('hidden')
+            document.getElementById('feq').classList.remove('hidden')
+      
+
+        
+            
+            document.getElementById('name').value = '';
+            document.getElementById('password').value = '';
+
+        }
+        else{
+            alert('Incorrect pin');
+            
+        }
+
     }
+
+    else{
+        alert('Enter Your Name');
+        
+    }
+
+   
 });
+
 
 
 
@@ -51,7 +73,8 @@ const levelBtn = (level) => {
     const div = document.createElement("div");
     div.innerHTML = `
         
-          <button id="btn-${element.level_no}" onclick="levelByWord(${element.level_no})"  class="btn btn-outline btn-primary text-sm"><i class="fa-solid fa-book-open"></i> ${element.lessonName}</button>
+          <button id="btn-${element.level_no}" onclick="levelByWord(${element.level_no})"  
+          class="btn btn-outline btn-primary text-sm"><i class="fa-solid fa-book-open"></i>lesson-${element.level_no}</button>
         
         `;
     btnContainer.appendChild(div);
@@ -120,6 +143,7 @@ const displayLevelByWord = (word) => {
                     <h1 class="font-bold text-4xl">${translate.word}</h1>
                     <h1>Meaning/Pronounciation</h1>
                     <h1 class="font-semibold text-4xl">"${translate.meaning === null || undefined ? 'উত্তর নেই':translate.meaning} / ${translate.pronunciation}"</h1>
+                    
                 </div>
                 <span class="flex justify-between"><button  onclick="detailsWord(${translate.id})" id ="info-${translate.id}" class="btn btn-square bg-[#1A91FF10]">
                     <i class="fa-solid fa-circle-info"></i>
@@ -175,17 +199,19 @@ const detailsWord = (id)=>{
 
 
 const displayDetailsWord=(modal)=>{
+   
     const modalContent = document.getElementById('modal_content');
     modalContent.innerHTML = '';
 
 const div = document.createElement('div');
 
 div.innerHTML = `
-<div class ="border-2 border-[#EDF7FF] p-3 space-y-3  " >
+<div class ="border-2 h-full border-[#EDF7FF] p-3 space-y-5  " >
     
     <h1 class ="font-bold text-3xl">${modal.word} (<i class="fa-solid fa-microphone-lines"></i> : ${modal.pronunciation}) </h1>
     <h2 class ="font-semibold text-2xl"> meaning <br>  ${modal.meaning == null || modal.meaning === '' || modal.meaning === ' ' ? "উত্তর নেই" : modal.meaning} </h2>
-    <h2 class ="font-semibold text-2xl> Example <br>  ${modal.sentence} </h2>
+    <h2 class ="font-semibold text-2xl"> Example <br>  ${modal.sentence} </h2>
+   
      <h2 class="font-semibold text-2xl">
         সমার্থক শব্দ গুলো <br>
         <span class=" flex gap-2 ">
