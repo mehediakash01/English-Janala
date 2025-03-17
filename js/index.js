@@ -115,14 +115,16 @@ const displayLevelByWord = (word) => {
     const div = document.createElement("div");
 
     div.innerHTML = `
-    <div class="bg-white rounded-md p-5 space-y-3">
-                <h1 class="font-bold text-4xl">${translate.word}</h1>
-                <h1>Meaning/Pronounciation</h1>
-                <h1 class="font-semibold text-4xl">"${translate.meaning === null || undefined ? 'উত্তর নেই':translate.meaning} / ${translate.pronunciation}"</h1>
+    <div class="bg-white h-full hover:bg-[#EDF7FF]  rounded-md p-5 space-y-3">
+                <div class =" p-8 space-y-4">
+                    <h1 class="font-bold text-4xl">${translate.word}</h1>
+                    <h1>Meaning/Pronounciation</h1>
+                    <h1 class="font-semibold text-4xl">"${translate.meaning === null || undefined ? 'উত্তর নেই':translate.meaning} / ${translate.pronunciation}"</h1>
+                </div>
                 <span class="flex justify-between"><button  onclick="detailsWord(${translate.id})" id ="info-${translate.id}" class="btn btn-square bg-[#1A91FF10]">
                     <i class="fa-solid fa-circle-info"></i>
                   </button>
-                  <button class="btn btn-square bg-[#1A91FF10]">
+                  <button onclick ="pronounceWord(${translate.id})" class="btn btn-square bg-[#1A91FF10]">
                     <i class="fa-solid fa-volume-high"></i>
                   </button>
                 </span>
@@ -134,6 +136,28 @@ const displayLevelByWord = (word) => {
    
   });
 };
+
+
+// speaking
+const pronounceWord = (pronounce)=>{
+    
+    const url =`https://openapi.programming-hero.com/api/word/${pronounce}`;
+    fetch(url)
+    .then (res=>res.json())
+    .then(data=>speakingWord(data.data));
+    
+
+
+}
+const speakingWord = (word)=>{
+
+    const utterance = new SpeechSynthesisUtterance(word.word);
+    utterance.lang = 'en-EN'; // Japanese
+    window.speechSynthesis.speak(utterance);
+  
+
+}
+
 
 
 // word details
@@ -157,7 +181,7 @@ const displayDetailsWord=(modal)=>{
 const div = document.createElement('div');
 
 div.innerHTML = `
-<div class ="border-2 border-[#EDF7FF] p-3 space-y-3 hover:bg-[#EDF7FF] rounded-md " >
+<div class ="border-2 border-[#EDF7FF] p-3 space-y-3  " >
     
     <h1 class ="font-bold text-3xl">${modal.word} (<i class="fa-solid fa-microphone-lines"></i> : ${modal.pronunciation}) </h1>
     <h2 class ="font-semibold text-2xl"> meaning <br>  ${modal.meaning == null || modal.meaning === '' || modal.meaning === ' ' ? "উত্তর নেই" : modal.meaning} </h2>
