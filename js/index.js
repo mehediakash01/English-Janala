@@ -1,34 +1,48 @@
+
+const showLoader = ()=>{
+    document.getElementById('loader').classList.remove('hidden');
+    document.getElementById('card-container').classList.add('hidden');
+}
+const hideLoader = ()=>{
+    document.getElementById('loader').classList.add('hidden');
+    document.getElementById('card-container').classList.remove('hidden');
+}
 const allLevels = () => {
   fetch("https://openapi.programming-hero.com/api/levels/all")
     .then((res) => res.json())
     .then((data) => levelBtn(data.data));
 };
+document.getElementById('loginBtn').addEventListener('click', (e) => {
+    e.preventDefault();  
 
-document.getElementById('loginBtn').addEventListener('click',(e)=>{
-    e.preventDefault()
     const name = document.getElementById('name').value.trim();
     const pin = document.getElementById('password').value.trim();
-    const convertedPin = parseInt(pin);
-   if (name){
-   if (convertedPin===123456) {
-    Swal.fire({
-        position: "center",
-        icon: "success",
-        title: "Login Successful",
-        showConfirmButton: false,
-        timer: 1500
-      });
+    const convertedPin = parseInt(pin, 10);  
 
-   }
-   else{
-    alert('pin thik nai');
-   }
-   }
-   else{
-    alert('Enter your Name');
-   }
+    if (!name) {
+        alert('Enter your Name');
+        return;
+    }
 
-})
+    if (isNaN(convertedPin)) {
+        alert('Please enter a valid pin');
+        return;  
+    }
+
+    if (convertedPin === 123456) {
+       
+        Swal.fire({
+            position: "center",
+            icon: "success",
+            title: "Login Successful",
+            showConfirmButton: false,
+            timer: 1500
+        })
+    } else {
+        alert('Incorrect pin');
+    }
+});
+
 
 
 const levelBtn = (level) => {
@@ -54,6 +68,7 @@ const removeActive= ()=>{
 
 
 const levelByWord = (id) => {
+    showLoader ()
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
 
   fetch(url)
@@ -74,10 +89,12 @@ const levelByWord = (id) => {
 };
 
 const displayLevelByWord = (word) => {
+    
   const cardContainer = document.getElementById("card-container");
 
 
   if (word.length===0){
+    alert('No Word Found');
     const div = document.createElement('div');
    cardContainer.innerHTML = ` 
    
@@ -88,6 +105,7 @@ const displayLevelByWord = (word) => {
         </span>
    `
    cardContainer.appendChild(div);
+   hideLoader ();
 
     return;
   }
@@ -112,6 +130,7 @@ const displayLevelByWord = (word) => {
             </div>
     `
     cardContainer.appendChild(div);
+    hideLoader ();
    
   });
 };
@@ -146,7 +165,7 @@ div.innerHTML = `
      <h2 class="font-semibold text-2xl">
         সমার্থক শব্দ গুলো <br>
         <span class=" flex gap-2 ">
-       ${modal.synonyms.map(synonym => `<span class="synonym bg-[#D7E4EF] p-2 rounded-md">${synonym == null || synonym === " " || synonym === ""? "অর্থ নেই": synonym}</span>`).join(' ')}
+       ${modal.synonyms.map(synonym => `<span class="synonym bg-[#D7E4EF] p-2 rounded-md">${synonym == null || synonym === " " || synonym === ""? " ": synonym}</span>`).join(' ')}
         </span>
       </h2>
 </div>
@@ -170,23 +189,3 @@ modalContent.appendChild(div);
 
 
 allLevels();
-// input section
-
-
-
-
-// // data": {
-// "word": "Eager",
-// "meaning": "আগ্রহী",
-// "pronunciation": "ইগার",
-// "level": 1,
-// "sentence": "The kids were eager to open their gifts.",
-// "points": 1,
-// "partsOfSpeech": "adjective",
-// "synonyms": [
-// "enthusiastic",
-// "excited",
-// "keen"
-// ],
-// "id": 5
-// }

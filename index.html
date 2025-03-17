@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,25 +27,41 @@
     </style>
   </head>
   <body>
-    <header class="shadow-md hidden" id="navbar">
+    <header class="border-b-2 border-[#C6BDBD]  z-50 bg-linear-to-r from-[#c6bdbd77] to-[#c6bdbd6b] sticky top-0 min-h-full  hidden" id="navbar">
       <nav class="w-11/12 mx-auto flex justify-between p-4">
         <span class="flex justify-center items-center">
           English
           <img class="w-10 h-10" src="assets/logo.png" alt="" />জানালা</span
         >
-        <div class="flex gap-2">
-          <button class="btn btn-outline btn-primary">
-            <i class="fa-solid fa-circle-question"></i>FAQ
-          </button>
-          <button class="btn btn-outline btn-primary">
-            <i class="fa-solid fa-book-open"></i> Leam
-          </button>
-          <button class="btn btn-outline btn-primary">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i> LogOut
-          </button>
-        </div>
+      
+            <ul class="flex gap-2">
+                <li>
+                    <a href="#feq" class="btn btn-outline btn-primary ">
+                      <i class="fa-solid fa-circle-question"></i> FAQ
+                    </a>
+                  </li>
+                
+                <li>
+                    
+                              <a href="#vocabulary" class="btn btn-outline btn-primary">
+                    <i class="fa-solid fa-book-open"></i> Leam
+                              </a>
+                </li>
+                          <li>
+                              <a id="logout-btn" class="btn btn-outline btn-primary">
+                                              <i class="fa-solid fa-arrow-right-from-bracket"></i> LogOut
+                              </a>
+                          </li>
+            </ul>
+        
       </nav>
     </header>
+
+     
+ <!-- loader section -->
+  <section id="loader" class="text-center py-10 hidden">
+    <span class="loading loading-dots loading-xl "></span>
+  </section>
     <!-- hero section -->
     <section class="w-11/12 mx-auto flex justify-between items-center" id="hero">
       <div class="space-y-4">
@@ -62,10 +78,11 @@
           type="text"
           class="p-1"
           placeholder="Enter Your Name"
+          required
           id="name"
         />
         <br />
-        <input type="password" class="p-1" id="password" /> <br />
+        <input type="password" class="p-1" id="password"  required/> <br />
         <button
         id="loginBtn"
           class="btn bg-[#3D26C7] text-white"
@@ -75,6 +92,8 @@
       </div>
       <img src="assets/hero-student.png" alt="" />
     </section>
+
+   
 
     <!-- Vocabularies section -->
 
@@ -95,58 +114,46 @@
             <h1 class="font-medium text-4xl">একটি Lesson Select করুন।</h1>
           </span>
 
-          <!-- Open the modal using ID.showModal() method -->
-          <!-- <button class="btn" onclick="infoBtn.showModal()">open modal</button> -->
         </div>
       </section>
+
+
+
       <!-- feq section -->
       <section class="my-40 hidden" id="feq">
         <h1 class="font-bold text-4xl text-center mb-22">
           <span class="text-[#00BCFF]">Frequently</span> Asked Questions
         </h1>
+      
+        
+
+        
         <div
           tabindex="0"
           class="collapse collapse-plus bg-base-100 border-base-300 border"
         >
           <div class="collapse-title font-semibold">
-            How can I start learning English on this website?
-          </div>
-          <div class="collapse-content text-sm"></div>
-        </div>
-        <div
-          tabindex="0"
-          class="collapse collapse-plus bg-base-100 border-base-300 border"
-        >
-          <div class="collapse-title font-semibold">
-            Is this website free to use?
+            the difference between var, let, and const
           </div>
           <div class="collapse-content text-sm">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+            var: Function-scoped, can be redeclared and updated. <br>
+          let: Block-scoped, can be updated but not redeclared. <br>
+          const: Block-scoped, cannot be updated or redeclared. Must be initialized 
           </div>
         </div>
+
+
         <div
           tabindex="0"
           class="collapse collapse-plus bg-base-100 border-base-300 border"
         >
           <div class="collapse-title font-semibold">
-            Do I need to create an account?
+            the difference between map(), forEach(), and filter()
           </div>
           <div class="collapse-content text-sm">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
-          </div>
-        </div>
-        <div
-          tabindex="0"
-          class="collapse collapse-plus bg-base-100 border-base-300 border"
-        >
-          <div class="collapse-title font-semibold">
-            How can I build my English vocabulary
-          </div>
-          <div class="collapse-content text-sm">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+            map(): Transforms each element of an array and returns a new array. <br>
+            forEach(): Executes a function on each element but doesn't return a value. <br>
+            filter(): Filters elements based on a condition and returns a new array with the matching elements.
           </div>
         </div>
         <div
@@ -154,11 +161,45 @@
           class="collapse collapse-plus bg-base-100 border-base-300 border"
         >
           <div class="collapse-title font-semibold">
-            Do you offer certificates for completed courses?
+            explain arrow functions and how they are different from regular functions
           </div>
           <div class="collapse-content text-sm">
-            Click the "Sign Up" button in the top right corner and follow the
-            registration process.
+            Arrow functions are shorter and inherit this from their context. <br>
+            They don’t have their own this, arguments, or constructor like regular functions.
+          </div>
+        </div>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            how JavaScript Promises work?
+          </div>
+          <div class="collapse-content text-sm">
+            A JavaScript Promise represents an operation that will complete in the future. <br>
+            It has three states: <br>
+
+            Pending: The operation is still in progress. <br>
+            Fulfilled: The operation completed successfully. <br>
+            Rejected: The operation failed. <br>
+            Promises allow you to handle asynchronous code by attaching .then() for success and .catch() for errors.
+            
+            
+            
+            
+          </div>
+        </div>
+        <div
+          tabindex="0"
+          class="collapse collapse-plus bg-base-100 border-base-300 border"
+        >
+          <div class="collapse-title font-semibold">
+            how closures work in JavaScript?
+          </div>
+          <div class="collapse-content text-sm">
+            A closure is when a function remembers and can access variables from its outer function, <br>
+            even after the outer function has finished. It allows inner functions to use variables <br>
+             from their outer functions, even outside their original scope.
           </div>
         </div>
       </section>
@@ -176,11 +217,12 @@
         </div>
         <div class="space-y-3">
           <h3>Follow Us</h3>
-          <span class="flex gap-1"
-            ><img src="assets/fb-thumb.png" alt="" />
-            <img src="assets/youtube-thumb.png" alt="" />
-            <img src="assets/instagram-thumb.png" alt="" />
-            <img src="assets/github-thumb.png" alt="" />
+          <span class="flex items-center gap-1"
+            >
+            <a href="https://www.facebook.com/concentration369" target="_blank"><img  src="assets/fb-thumb.png" alt="" /></a>
+            <a href="https://youtube.com/@cristiano?si=svBTm6qYhFDHgUro" target="_blank"><img  src="assets/youtube-thumb.png" alt="" /></a>
+            <a href="https://www.instagram.com/mh_sky_69?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><img   src="assets/instagram-thumb.png" alt="" /></a>
+            <a href="https://github.com/ronSiuuuu" target="_blank"><img    src="assets/github-thumb.png" alt="" /></a>
           </span>
         </div>
       </section>
