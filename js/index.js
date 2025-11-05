@@ -117,7 +117,7 @@ const displayLevelByWord = (word) => {
 
 
   if (word.length===0){
-    alert('No Word Found');
+   
     const div = document.createElement('div');
    cardContainer.innerHTML = ` 
    
